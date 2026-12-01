@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Scanner;
+import javax.swing.SwingUtilities;
 
 public class GorettiLeonardoJSONAPI {
 
@@ -11,6 +12,11 @@ public class GorettiLeonardoJSONAPI {
             "src", "gorettileonardojson", "api", "Pokémon.json");
 
     public static void main(String[] args) {
+        if (List.of(args).contains("--gui")) {
+            SwingUtilities.invokeLater(() ->
+                    new PokeShowdownWindow(new PokeApiPokemonSource()).setVisible(true));
+            return;
+        }
         try (Scanner input = new Scanner(System.in)) {
             run(input);
         } catch (InterruptedException exception) {
@@ -22,10 +28,22 @@ public class GorettiLeonardoJSONAPI {
     }
 
     private static void run(Scanner input) throws IOException, InterruptedException {
-        System.out.println("1. Versione 1.0 - Leggi dal file JSON locale");
-        System.out.println("2. Versione 2.0 - Cerca tramite PokeAPI REST");
+        System.out.println("1. Cerca dal file JSON locale");
+        System.out.println("2. Cerca tramite PokeAPI REST");
+        System.out.println("3. Poke Showdown - Sfida il bot");
+        System.out.println("4. Poke Showdown - Interfaccia grafica");
         System.out.print("Scelta: ");
         String choice = input.nextLine().strip();
+
+        if (choice.equals("3")) {
+            new PokeShowdownGame(new PokeApiPokemonSource(), input).play();
+            return;
+        }
+        if (choice.equals("4")) {
+            SwingUtilities.invokeLater(() ->
+                    new PokeShowdownWindow(new PokeApiPokemonSource()).setVisible(true));
+            return;
+        }
 
         PokemonSource source = switch (choice) {
             case "1" -> new JsonFilePokemonSource(CATALOG_FILE);

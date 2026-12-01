@@ -15,6 +15,7 @@ public class Pokemon {
     public List<PokemonStats> stats = new ArrayList<>();
     public PokemonSprites sprites;
     public List<PokemonForm> forms = new ArrayList<>();
+    public List<PokemonMove> moves = new ArrayList<>();
 
     public Pokemon() {
     }
